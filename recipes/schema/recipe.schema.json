@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olvido.app/schemas/recipe.schema.json",
+  "title": "Olvido broker opt-out recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "broker_id",
+    "broker_name",
+    "broker_url",
+    "jurisdiction",
+    "legal_basis",
+    "schema_version",
+    "recipe_version",
+    "last_verified_at",
+    "maintainer",
+    "estimated_duration_s",
+    "domains_allowlist",
+    "steps",
+    "verification"
+  ],
+  "properties": {
+    "broker_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "broker_name": { "type": "string", "minLength": 1 },
+    "broker_url": { "type": "string", "format": "uri" },
+    "broker_aliases": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["US", "EU", "UK", "IN", "BR", "CA", "AU", "SG", "ZA"]
+    },
+    "applicable_us_states": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z]{2}$" }
+    },
+    "legal_basis": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "recipe_version": { "type": "integer", "minimum": 1 },
+    "last_verified_at": { "type": "string", "format": "date" },
+    "maintainer": { "type": "string", "minLength": 1 },
+    "estimated_duration_s": { "type": "integer", "minimum": 1 },
+    "domains_allowlist": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "identity_fields_required": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "identity_fields_optional": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "account_required": { "type": "boolean" },
+    "fee_required": { "type": "boolean" },
+    "preconditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "verification": { "type": "object" },
+    "re_emergence_check": { "type": "object" },
+    "i18n_key": { "type": "string" },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": true,
+      "description": "Exactly one step primitive per object (e.g. goto, fill). Typed oneOf added in schema v2."
+    }
+  }
+}

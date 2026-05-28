@@ -1,0 +1,212 @@
+@import "./styles/tokens.css";
+@import "./styles/theme-stealth.css";
+@import "@fontsource/syne/700.css";
+@import "@fontsource/syne/800.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --olvido-px: 0;
+    --olvido-py: 0;
+  }
+
+  html {
+    color-scheme: dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-ui);
+    background: var(--olvido-void);
+    color: var(--olvido-text);
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.35);
+    color: var(--olvido-text);
+  }
+}
+
+/* Film grain — CSS only (CHARTER J0) */
+.olvido-fx-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scanlines */
+.olvido-fx-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+}
+
+.olvido-fx-vignette {
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 45%,
+    transparent 40%,
+    rgba(3, 5, 8, 0.85) 100%
+  );
+}
+
+.olvido-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    var(--olvido-phosphor) 0%,
+    var(--olvido-cyan) 35%,
+    #e8f4f2 50%,
+    var(--olvido-cyan) 65%,
+    var(--olvido-phosphor-dim) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: olvido-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes olvido-shimmer {
+  0%,
+  100% {
+    background-position: 120% center;
+  }
+  50% {
+    background-position: -20% center;
+  }
+}
+
+.olvido-beam {
+  animation: olvido-beam 1.4s ease-in-out infinite;
+}
+
+@keyframes olvido-beam {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+.olvido-cta-ring {
+  animation: olvido-breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes olvido-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.45;
+  }
+}
+
+.olvido-pulse-dot::before {
+  content: "◉ ";
+  animation: olvido-blink 1s step-end infinite;
+}
+
+@keyframes olvido-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Pointer parallax — CSS only (no React state per mousemove, N11) */
+.olvido-parallax-blob-a {
+  transform: translate(calc(var(--olvido-px) * 7.2px), calc(var(--olvido-py) * 6px));
+}
+
+.olvido-parallax-blob-b {
+  transform: translate(calc(var(--olvido-px) * -4.8px), calc(var(--olvido-py) * -4.5px));
+}
+
+.olvido-parallax-grid {
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: translate(calc(var(--olvido-px) * 1.8px), calc(var(--olvido-py) * 1.8px));
+}
+
+.olvido-hud-tl {
+  transform: translate(calc(var(--olvido-px) * 1.2px), calc(var(--olvido-py) * 1.2px));
+}
+
+.olvido-hud-tr {
+  transform: translate(calc(var(--olvido-px) * -0.9px), calc(var(--olvido-py) * 0.9px));
+}
+
+.olvido-hud-bl {
+  transform: translate(calc(var(--olvido-px) * 1.5px), calc(var(--olvido-py) * -1.2px));
+}
+
+.olvido-orbit-cw {
+  transform-origin: center;
+  animation: olvido-orbit-cw 90s linear infinite;
+}
+
+.olvido-orbit-ccw {
+  transform-origin: center;
+  animation: olvido-orbit-ccw 140s linear infinite;
+}
+
+@keyframes olvido-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes olvido-orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .olvido-fx-grain,
+  .olvido-fx-scanlines {
+    display: none;
+  }
+
+  .olvido-shimmer-text,
+  .olvido-beam,
+  .olvido-cta-ring,
+  .olvido-pulse-dot::before,
+  .olvido-orbit-cw,
+  .olvido-orbit-ccw {
+    animation: none !important;
+  }
+
+  .olvido-parallax-blob-a,
+  .olvido-parallax-blob-b,
+  .olvido-parallax-grid,
+  .olvido-hud-tl,
+  .olvido-hud-tr,
+  .olvido-hud-bl {
+    transform: none !important;
+  }
+}

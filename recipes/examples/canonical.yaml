@@ -1,0 +1,43 @@
+# Reference recipe for schema validation and contributor onboarding.
+# Not executed against a live broker.
+
+broker_id: example-broker
+broker_name: Example Broker (canonical)
+broker_url: https://www.example.com
+jurisdiction: US
+legal_basis:
+  - ccpa
+schema_version: 1
+recipe_version: 1
+last_verified_at: "2026-05-01"
+maintainer: olvido-maintainers
+estimated_duration_s: 120
+domains_allowlist:
+  - www.example.com
+identity_fields_required:
+  - identity.given_names[0]
+  - identity.family_names[-1]
+identity_fields_optional:
+  - identity.email_addresses[?role=='primary'].address
+account_required: false
+fee_required: false
+preconditions:
+  - User must be a California resident for CCPA basis in this example.
+steps:
+  - goto: https://www.example.com/opt-out
+  - wait_for_selector:
+      css: "form#opt-out"
+      timeout_ms: 15000
+  - fill:
+      selector: "input[name='first_name']"
+      value: "{{identity.given_names[0]}}"
+  - capture_screenshot: opt_out_form
+  - log: "Example recipe — do not run against production brokers."
+verification:
+  type: visible_confirmation
+  timeout_hours: 72
+re_emergence_check:
+  cadence_days: 90
+  steps:
+    - goto: https://www.example.com/search
+    - log: "Re-emergence check placeholder."
