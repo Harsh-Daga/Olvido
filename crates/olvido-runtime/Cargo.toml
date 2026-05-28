@@ -1,0 +1,20 @@
+[package]
+name = "olvido-runtime"
+description = "Recipe YAML parsing, JSON Schema validation, and IR (Week 1: parse + validate)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+jsonschema.workspace = true
+olvido-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+pretty_assertions = "1"

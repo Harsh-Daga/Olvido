@@ -1,0 +1,15 @@
+---
+description: Olvido mandatory agent constraints — read AGENTS.md and resource budget
+alwaysApply: true
+---
+
+# Olvido (Cursor agents)
+
+1. Read [AGENTS.md](../../AGENTS.md) at session start.
+2. [CHARTER.md](../../CHARTER.md) is supreme law (N1–N11).
+3. Before code: [docs/engineering-standards.md](../../docs/engineering-standards.md).
+4. Before UI: [docs/design-system.md](../../docs/design-system.md) (Part J0) and [docs/react-conventions.md](../../docs/react-conventions.md).
+5. Before any code: [docs/resource-budget.md](../../docs/resource-budget.md) — **idle must not run Chromium, sidecar, or RAF loops.**
+6. No telemetry, no hosted user-data backend, no LLM hot path.
+7. Update docs in the same PR when behavior or budgets change.
+8. After every change: run `./scripts/verify.sh` from repo root; fix all failures before claiming done. Report pass/fail in your summary.

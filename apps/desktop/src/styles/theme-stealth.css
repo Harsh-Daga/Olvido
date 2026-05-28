@@ -1,0 +1,21 @@
+/**
+ * Stealth mode override (CHARTER Flow 7 / J0).
+ * Applied via data-theme="stealth" on document root when enabled.
+ */
+[data-theme="stealth"] {
+  --olvido-void: #1c1c1e;
+  --olvido-space: #2c2c2e;
+  --olvido-panel: rgba(44, 44, 46, 0.9);
+  --olvido-border: rgba(142, 142, 147, 0.35);
+  --olvido-phosphor: #8e8e93;
+  --olvido-cyan: #8e8e93;
+  --olvido-text: #f2f2f7;
+  --olvido-muted: #aeaeb2;
+  --font-display: system-ui, sans-serif;
+}
+
+[data-theme="stealth"] .olvido-fx-grain,
+[data-theme="stealth"] .olvido-fx-scanlines,
+[data-theme="stealth"] .olvido-parallax-layer {
+  display: none !important;
+}

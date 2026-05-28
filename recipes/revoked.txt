@@ -1,0 +1,5 @@
+# Revoked recipe broker_ids (one per line)
+# Loaded by olvido-registry; refused at runtime (threat T8)
+#
+# Example:
+# evil-test-broker

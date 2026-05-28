@@ -1,0 +1,15 @@
+---
+description: Olvido React desktop — follow react-conventions and resource budget
+globs: apps/desktop/**/*
+alwaysApply: false
+---
+
+# React desktop (`apps/desktop`)
+
+Before editing:
+
+1. [docs/react-conventions.md](../../docs/react-conventions.md) — components, hooks, types, IPC, exhaustive switches.
+2. [docs/design-system.md](../../docs/design-system.md) — J0 signature components.
+3. [docs/resource-budget.md](../../docs/resource-budget.md) — no idle RAF, no mousemove `setState`.
+
+After changes: `./scripts/verify.sh` from repo root.

@@ -1,0 +1,30 @@
+:root {
+  --olvido-void: #030508;
+  --olvido-space: #0a0f14;
+  --olvido-panel: rgba(12, 22, 28, 0.72);
+  --olvido-border: rgba(30, 58, 66, 0.45);
+  --olvido-phosphor: #2dd4bf;
+  --olvido-phosphor-dim: #14b8a6;
+  --olvido-cyan: #22d3ee;
+  --olvido-magenta: #c084fc;
+  --olvido-warning: #fbbf24;
+  --olvido-success: #4ade80;
+  --olvido-text: #e8f4f2;
+  --olvido-muted: #8ba3a0;
+  --olvido-danger: #f87171;
+
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-ui: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-medium: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+  }
+}
